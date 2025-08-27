@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tu t'es fait avoir 😜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f0c29; /* deep purple */
+      --bg2:#302b63; /* indigo */
+      --bg3:#24243e; /* midnight */
+      --accent:#ffce00; /* yellow */
+      --pink:#ff3cac; /* pink */
+      --violet:#784ba0; /* violet */
+      --blue:#2b86c5; /* blue */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Rubik", system-ui, -apple-system, Segoe UI, Roboto, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:#fff;
+      background: radial-gradient(1000px 600px at 80% -10%, rgba(255,255,255,.08), transparent 60%),
+                  radial-gradient(800px 500px at 10% 110%, rgba(255,255,255,.06), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      overflow:hidden;
+    }
+
+    /* Center Stage */
+    .wrap{
+      position:relative;
+      display:grid;
+      place-items:center;
+      height:100%;
+      padding: clamp(16px, 2vw, 32px);
+      text-align:center;
+      isolation:isolate;
+    }
+
+    h1{
+      margin:0 0 .25em 0;
+      font-weight:900;
+      letter-spacing: -.02em;
+      font-size:clamp(36px, 8vw, 120px);
+      line-height:1;
+      background: linear-gradient(180deg, #fff, #eee 55%, #bbbb);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 6px 30px rgba(0,0,0,.35);
+      animation: pop 1s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .subtitle{
+      font-size:clamp(16px, 3vw, 28px);
+      opacity:.9;
+      margin-bottom:1.25rem;
+      animation: fadeIn .8s .35s both;
+    }
+
+    .cta{
+      display:inline-flex; align-items:center; gap:.6em;
+      font-weight:700; text-decoration:none; color:#151515;
+      background: linear-gradient(135deg, var(--accent), #ffd84d);
+      padding:.85em 1.1em; border-radius:999px;
+      box-shadow: 0 10px 30px rgba(255,206,0,.35);
+      transform: translateZ(0);
+      animation: bounce 2.5s 1s infinite;
+    }
+    .cta:focus-visible{outline:3px solid #fff; outline-offset:3px}
+
+    /* Floating Laugh Emojis */
+    .lol{ position:absolute; top:50%; left:50%; font-size:clamp(18px, 4vw, 44px); pointer-events:none; }
+    .lol span{ position:absolute; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); opacity:.95 }
+
+    /* We create multiple emojis with CSS variables */
+    .lol span{ animation: floatUp var(--dur) linear infinite; transform:translate(-50%, -50%) scale(var(--s)); }
+
+    /* Crowd silhouettes at the bottom */
+    .crowd{
+      position:fixed; inset:auto 0 0 0; height:30vh; pointer-events:none; overflow:hidden;
+    }
+    .row{
+      position:absolute; inset:auto 0 0 0; height:50%;
+      background:
+        radial-gradient(circle at 5% 80%, #000 0 18px, transparent 19px) 0 10px/90px 100% repeat-x,
+        radial-gradient(circle at 25% 80%, #000 0 18px, transparent 19px) 0 0/90px 100% repeat-x,
+        radial-gradient(circle at 45% 80%, #000 0 18px, transparent 19px) 0 4px/90px 100% repeat-x,
+        radial-gradient(circle at 65% 80%, #000 0 18px, transparent 19px) 0 8px/90px 100% repeat-x,
+        radial-gradient(circle at 85% 80%, #000 0 18px, transparent 19px) 0 12px/90px 100% repeat-x;
+      opacity:.65;
+      animation: wave 6s ease-in-out infinite;
+    }
+    .row.back{ height:65%; filter:blur(1px); opacity:.35; animation-duration:9s }
+
+    /* HAHA marquee */
+    .marquee{
+      position:fixed; top:0; left:0; right:0; height:42px; line-height:42px; overflow:hidden; pointer-events:none;
+      background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .marquee .track{
+      position:absolute; white-space:nowrap; will-change:transform;
+      animation: slide 16s linear infinite;
+      font-weight:700; letter-spacing:.06em; font-size:14px; opacity:.9;
+    }
+    .tag{ display:inline-block; padding:0 .9rem }
+
+    /* Keyframes */
+    @keyframes pop{ from{ transform:scale(.92); filter:blur(6px); opacity:0 } to{ transform:scale(1); filter:none; opacity:1 } }
+    @keyframes fadeIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+    @keyframes bounce{ 0%, 100%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } }
+    @keyframes slide{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+    @keyframes wave{ 0%,100%{ transform:translateY(2%) } 50%{ transform:translateY(-2%) } }
+    @keyframes floatUp{ to{ transform: translate(-50%, -250%) scale(var(--s)); opacity:0 } }
+
+    /* Responsive safe area */
+    @media (max-width:420px){ .subtitle{ font-size: 15px } }
+
+    /* Credits (optional) */
+    .credit{ position:fixed; right:10px; bottom:10px; font-size:12px; opacity:.6 }
+    .credit a{ color:#fff }
+  </style>
+</head>
+<body>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span class="tag">HAHA</span><span class="tag">PTDR</span><span class="tag">😂😂😂</span><span class="tag">GOTCHA</span><span class="tag">TU T'ES FAIT AVOIR</span>
+      <span class="tag">HAHA</span><span class="tag">PTDR</span><span class="tag">😂😂😂</span><span class="tag">GOTCHA</span><span class="tag">TU T'ES FAIT AVOIR</span>
+      <span class="tag">HAHA</span><span class="tag">PTDR</span><span class="tag">😂😂😂</span><span class="tag">GOTCHA</span><span class="tag">TU T'ES FAIT AVOIR</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <h1>Tu t'es fait&nbsp;avoir !</h1>
+    <p class="subtitle">t trop con😆</p>
+    <a class="cta" href="#" onclick="return false" role="button" aria-label="Bouton pour rejouer la blague">Rejouer la blague 🔁</a>
+
+    <!-- Floating laughing emojis (pure CSS animation) -->
+    <div class="lol" aria-hidden="true">
+      <!-- You can duplicate or remove spans to change density -->
+      <span style="--dur:8s; --s:1">😂</span>
+      <span style="--dur:10s; --s:1.2; left:-20vw; top:20vh">🤣</span>
+      <span style="--dur:12s; --s:.9; left:25vw; top:30vh">😂</span>
+      <span style="--dur:9s; --s:1.1; left:-35vw; top:10vh">🤣</span>
+      <span style="--dur:11s; --s:1.3; left:35vw; top:15vh">😂</span>
+      <span style="--dur:13s; --s:1; left:-10vw; top:40vh">🤣</span>
+      <span style="--dur:14s; --s:1.2; left:15vw; top:50vh">😂</span>
+      <span style="--dur:10s; --s:1; left:-30vw; top:55vh">🤣</span>
+      <span style="--dur:12s; --s:1.15; left:30vw; top:60vh">😂</span>
+    </div>
+  </main>
+
+  <!-- Crowd silhouettes -->
+  <div class="crowd" aria-hidden="true">
+    <div class="row back"></div>
+    <div class="row"></div>
+  </div>
+
+  <div class="credit">Partage le lien pour piéger un pote 😉</div>
+</body>
+</html>
